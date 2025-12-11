@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Анкета</title>
+    <style>body { font-family: sans-serif; text-align: center; padding-top: 50px; }</style>
+</head>
+<body>
+    {% if name %}
+        <h1>Привіт, {{ name }}! 👋</h1>
+        <p>Дякуємо, що завітали до нас.</p>
+        <a href="/form">Назад</a>
+    {% else %}
+        <h1>📝 Введіть ваше ім'я</h1>
+        <form action="/form" method="GET">
+            <input type="text" name="username" placeholder="Ваше ім'я" required style="padding: 10px;">
+            <button type="submit" style="padding: 10px 20px; background: green; color: white; border: none;">Надіслати</button>
+        </form>
+    {% endif %}
+    <br><br>
+    <a href="/">На головну</a>
+</body>
+</html>

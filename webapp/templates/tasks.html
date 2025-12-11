@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мої цілі</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f0f8ff; }
+        h1 { color: #2980b9; text-align: center; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .back-link { display: block; text-align: center; margin-top: 20px; text-decoration: none; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <h1>📋 Спортивні цілі</h1>
+
+    {% if current_user.is_authenticated %}
+        <form action="/tasks" method="POST" style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <input type="text" name="content" placeholder="Додати нову ціль..." required style="flex-grow: 1; padding: 10px;">
+            <button type="submit" style="padding: 10px; background: #27ae60; color: white; border: none;">Додати</button>
+        </form>
+    {% else %}
+        <p style="text-align: center; color: red;">⚠️ Увійдіть у систему, щоб керувати завданнями.</p>
+    {% endif %}
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+                <span>🏃 {{ task['title'] }}</span>
+
+                {% if current_user.is_authenticated %}
+                <div style="display: flex; gap: 5px;">
+                    <a href="/edit/{{ task['id'] }}" style="text-decoration: none;">✏️</a>
+                    <a href="/delete/{{ task['id'] }}" style="text-decoration: none;" onclick="return confirm('Видалити?');">🗑</a>
+                </div>
+                {% endif %}
+            </li>
+        {% else %}
+            <p style="text-align:center;">Поки що завдань немає.</p>
+        {% endfor %}
+    </ul>
+
+    <a href="/" class="back-link">🔙 На головну</a>
+</body>
+</html>

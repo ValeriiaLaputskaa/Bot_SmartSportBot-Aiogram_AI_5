@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartSport - Головна</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f9; }
+        .btn { display: inline-block; padding: 10px 20px; color: white; text-decoration: none; border-radius: 5px; margin: 5px;}
+        .auth-block { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🏃‍♂️ SmartSport Web</h1>
+
+    <div class="auth-block">
+        {% if current_user.is_authenticated %}
+            <p>Привіт, <b>{{ current_user.username }}</b>! 👋</p>
+            <a href="/logout" class="btn" style="background: red;">Вийти</a>
+        {% else %}
+            <a href="/login" class="btn" style="background: green;">Увійти</a>
+            <a href="/register" class="btn" style="background: blue;">Реєстрація</a>
+        {% endif %}
+    </div>
+
+    <hr>
+
+    <a href="/about" class="btn" style="background: #3498db;">Про нас</a>
+    <a href="/tasks" class="btn" style="background: #8e44ad;">Мої цілі</a>
+</body>
+</html>

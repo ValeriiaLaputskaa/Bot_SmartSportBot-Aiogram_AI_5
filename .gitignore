@@ -1,0 +1,9 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
+bot.log
+.idea/
+gen_key.py

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагувати завдання</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #fff9c4; }
+        h1 { color: #f39c12; text-align: center; }
+        input { padding: 10px; width: 70%; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; background-color: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        a { margin-left: 10px; text-decoration: none; color: #c0392b; }
+    </style>
+</head>
+<body>
+    <h1>✏️ Редагувати</h1>
+
+    <form method="POST">
+        <input type="text" name="content" value="{{ task['title'] }}" required>
+        <button type="submit">Зберегти</button>
+        <a href="/tasks">Скасувати</a>
+    </form>
+</body>
+</html>
